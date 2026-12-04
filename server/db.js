@@ -1,3 +1,4 @@
+import dns from 'node:dns';
 import { MongoClient } from 'mongodb';
 import { hashPassword } from './utils/crypto.js';
 import { createLocalMongoDb } from './localMongo.js';
@@ -48,12 +49,22 @@ export async function getDb() {
 
   const uri = process.env.MONGODB_URI;
   if (uri && uri.trim()) {
+    if (!process.env.VERCEL) {
+      try {
+        dns.setServers(['8.8.8.8', '1.1.1.1']);
+      } catch {
+        // ignore if DNS override is not permitted
+      }
+    }
     if (!globalThis.__mongoClientPromise) {
       const client = new MongoClient(uri.trim(), {
         maxPoolSize: 10,
         serverSelectionTimeoutMS: 10000,
       });
-      globalThis.__mongoClientPromise = client.connect();
+      globalThis.__mongoClientPromise = client.connect().catch((err) => {
+        globalThis.__mongoClientPromise = null;
+        throw err;
+      });
     }
     const client = await globalThis.__mongoClientPromise;
     cachedDb = client.db(DB_NAME);
@@ -148,10 +159,15 @@ async function seedInitialData(db) {
 export async function initDatabase() {
   if (initPromise) return initPromise;
   initPromise = (async () => {
-    const db = await getDb();
-    await ensureIndexes(db);
-    await seedInitialData(db);
-    return db;
+    try {
+      const db = await getDb();
+      await ensureIndexes(db);
+      await seedInitialData(db);
+      return db;
+    } catch (err) {
+      initPromise = null;
+      throw err;
+    }
   })();
   return initPromise;
 }
