@@ -1,0 +1,35 @@
+{
+  "name": "sahan-display-pos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SAHAN DISPLAY AND ALL ACCIESORS — Nidaamka Iibka (POS) & Maamulka Dukaanka",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"node server/index.js\" \"vite\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "vercel-build": "vite build",
+    "start": "node server/index.js",
+    "migrate:mongo": "node server/scripts/migrate-sqlite-to-mongo.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "mongodb": "^7.10.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.5",
+    "vite": "^6.3.5"
+  }
+}
