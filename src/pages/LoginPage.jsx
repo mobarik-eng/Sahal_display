@@ -174,28 +174,18 @@ export function LoginPage() {
         )}
 
         <div className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-700 mb-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-700 mb-2">
             <ShieldCheck className="h-4 w-4 text-red-600" />
-            <span>Akoonnada Tijaabada (Guji si aad u buuxiso):</span>
+            <span>Akoonka Maamulaha (Admin):</span>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => quickFill('admin', 'admin123')}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-left hover:border-red-400 transition"
-            >
-              <p className="text-xs font-bold text-slate-800">Maamule (Admin)</p>
-              <p className="text-[11px] text-slate-500">admin / admin123</p>
-            </button>
-            <button
-              type="button"
-              onClick={() => quickFill('iibiye', '123456')}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-left hover:border-red-400 transition"
-            >
-              <p className="text-xs font-bold text-slate-800">Iibiye (Seller)</p>
-              <p className="text-[11px] text-slate-500">iibiye / 123456</p>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => quickFill('admin', 'admin123')}
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-left hover:border-red-400 transition"
+          >
+            <p className="text-xs font-bold text-slate-800">Maamule (Admin)</p>
+            <p className="text-[11px] text-slate-500">Username: admin • Password: admin123 • Tel: 0615112233</p>
+          </button>
         </div>
       </div>
     </div>
